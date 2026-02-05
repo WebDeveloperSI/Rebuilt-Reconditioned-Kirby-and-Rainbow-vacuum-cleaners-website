@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreatVacs - Professionally Rebuilt Kirby & Rainbow Vacuums</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a4f8a;
+            --secondary-blue: #3a6ea5;
+            --light-blue: #e6f2ff;
+            --accent-blue: #4a90e2;
+            --dark-blue: #0d2c4d;
+            --gray: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        .logo-tagline {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .sale-banner {
+            background: var(--accent-blue);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 79, 138, 0.7), rgba(26, 79, 138, 0.7)), url('https://kirby.com/cdn/shop/files/easy-vacuum-dirt-carpet.jpg?v=1757339936&width=3840');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary-blue);
+        }
+        
+        .btn-primary:hover {
+            background: var(--light-blue);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Price Comparison Section */
+        .price-comparison {
+            padding: 60px 0;
+            background: var(--gray);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: var(--primary-blue);
+        }
+        
+        .comparison-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .comparison-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            flex: 1;
+            max-width: 350px;
+            text-align: center;
+        }
+        
+        .comparison-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .price-highlight {
+            color: var(--primary-blue);
+        }
+        
+        .savings {
+            font-size: 20px;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+        
+        .closing-line {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 40px;
+            font-style: italic;
+            color: var(--text-dark);
+        }
+        
+        /* Trust Section */
+        .trust-section {
+            padding: 60px 0;
+        }
+        
+        .trust-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .trust-point {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .trust-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .trust-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        /* Product Categories */
+        .categories {
+            padding: 60px 0;
+            background: var(--gray);
+        }
+        
+        .category-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            flex: 1;
+        }
+        
+        .category-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .kirby-image {
+            background-image: url('https://kirby.com/cdn/shop/files/Platinum_upright_sideboard1920x1080web.jpg?v=1762372291&width=2000');
+        }
+        
+        .rainbow-image {
+            background-image: url('https://www.americanvacuumcompany.com/wp-content/uploads/2020/04/E2-100_3686-scaled.jpg');
+        }
+        
+        .category-content {
+            padding: 30px;
+        }
+        
+        .category-content h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .category-content p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .category-features {
+            margin: 20px 0;
+        }
+        
+        .category-features li {
+            margin-bottom: 10px;
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-features li:before {
+            content: "✓";
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        
+        /* Risk Reversal Section */
+        .risk-reversal {
+            padding: 60px 0;
+        }
+        
+        .guarantees {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .guarantee {
+            text-align: center;
+        }
+        
+        .guarantee-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-blue);
+            font-size: 36px;
+        }
+        
+        .guarantee h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        /* Longevity Section */
+        .longevity {
+            padding: 60px 0;
+            background: var(--gray);
+        }
+        
+        .longevity-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .longevity-content p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Social Proof */
+        .social-proof {
+            padding: 60px 0;
+        }
+        
+        .proof-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        .stat-label {
+            font-size: 18px;
+            color: var(--text-light);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* About Us Page */
+        .about-page {
+            padding: 60px 0;
+        }
+        
+        .about-section {
+            margin-bottom: 60px;
+        }
+        
+        .about-section h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+        
+        .about-section p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        .difference-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .difference-point {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .difference-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .experience-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .experience-stat {
+            text-align: center;
+        }
+        
+        .experience-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        .experience-label {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+        
+        .operation-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .operation-detail {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .operation-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .promise-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .promise-point {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .promise-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .about-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .about-cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        /* Product Page */
+        .product-page {
+            padding: 40px 0;
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .product-images {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .main-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+        }
+        
+        .image-thumbnails {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .thumbnail:hover, .thumbnail.active {
+            border-color: var(--primary-blue);
+        }
+        
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .product-price {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .product-condition {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 40px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+        }
+        
+        .add-to-cart {
+            flex: 1;
+            padding: 12px 20px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--secondary-blue);
+        }
+        
+        .product-features {
+            margin-top: 20px;
+        }
+        
+        .product-features ul {
+            list-style: none;
+        }
+        
+        .product-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-features li:before {
+            content: "✓";
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        
+        .product-tabs {
+            margin-top: 40px;
+        }
+        
+        .tab-headers {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-header {
+            padding: 15px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .tab-header.active {
+            border-bottom-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .what-you-get {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .what-you-get-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .what-you-get-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 18px;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .faq-question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        .faq-answer {
+            color: var(--text-light);
+        }
+        
+        .related-products {
+            margin-top: 60px;
+        }
+        
+        .related-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .related-product {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .related-product-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .related-product-content {
+            padding: 20px;
+        }
+        
+        .related-product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        .related-product-price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .related-product-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .related-product-btn:hover {
+            background: var(--secondary-blue);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 30px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .comparison-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .proof-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .product-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-name">GreatVacs</div>
+                        <div class="logo-tagline">We Know Vacuums!</div>
+                    </div>
+                </div>
+                <div class="sale-banner">$75 Off Any Kirby or Rainbow Vacuum</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="kirby.html">Kirby Vacuums</a></li>
+                    <li><a href="rainbow.html">Rainbow Vacuums</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Professionally Rebuilt Kirby & Rainbow Vacuums</h1>
+            <p>Get the same premium quality at 60% less than retail. No high-pressure sales, just exceptional value.</p>
+            <div class="hero-buttons">
+                <a href="kirby.html" class="btn btn-primary">Shop Rebuilt Kirby Vacuums</a>
+                <a href="rainbow.html" class="btn btn-secondary">Shop Rebuilt Rainbow Vacuums</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Comparison Section -->
+    <section class="price-comparison">
+        <div class="container">
+            <h2 class="section-title">Buying a High-End Vacuum? You Have Options.</h2>
+            <div class="comparison-cards">
+                <div class="comparison-card">
+                    <h3>New from Kirby or Rainbow</h3>
+                    <div class="price">$2,500 - $3,000</div>
+                    <p>Brand new with full retail price and high-pressure sales tactics</p>
+                </div>
+                <div class="comparison-card">
+                    <h3>Rebuilt from GreatVacs</h3>
+                    <div class="price price-highlight">$800 - $1,200</div>
+                    <p class="savings">Save approximately $2,000</p>
+                    <p>Professionally rebuilt with better warranty and no pressure</p>
+                </div>
+            </div>
+            <p class="closing-line">"Most smart buyers choose rebuilt... and put the $2000 they just saved in their kids College Fund"</p>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="container">
+            <h2 class="section-title">Why Buy from GreatVacs?</h2>
+            <div class="trust-points">
+                <div class="trust-point">
+                    <div class="trust-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="trust-content">
+                        <h3>25+ Years of Experience</h3>
+                        <p>GreatVacs was started in 1998 and has rebuilt or serviced over 100,000 Kirby and Rainbow vacuums. We are experts in what we do.</p>
+                    </div>
+                </div>
+                <div class="trust-point">
+                    <div class="trust-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="trust-content">
+                        <h3>USA Technicians</h3>
+                        <p>Our experienced USA technicians know their craft and take pride in rebuilding each vacuum to meet our high standards.</p>
+                    </div>
+                </div>
+                <div class="trust-point">
+                    <div class="trust-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="trust-content">
+                        <h3>First Pick of the Best</h3>
+                        <p>As the largest rebuilder of Kirby and Rainbow vacuums in the US, we get first pick of the best units to rebuild and leave the rest for others.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Choose Your Premium Vacuum</h2>
+            <div class="category-cards">
+                <div class="category-card">
+                    <div class="category-image kirby-image"></div>
+                    <div class="category-content">
+                        <h3>Rebuilt Kirby Vacuums</h3>
+                        <p>Built to last decades with exceptional power and performance. Perfect for pet owners and deep cleaning.</p>
+                        <ul class="category-features">
+                            <li>Powerful suction for deep cleaning</li>
+                            <li>Great for pet hair removal</li>
+                            <li>Made in the USA</li>
+                            <li>5-year warranty</li>
+                        </ul>
+                        <a href="kirby.html" class="btn btn-primary">Shop Kirby Vacuums</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-image rainbow-image"></div>
+                    <div class="category-content">
+                        <h3>Rebuilt Rainbow Vacuums</h3>
+                        <p>Water-based filtration system that traps dust and allergens. Ideal for allergy sufferers and air quality.</p>
+                        <ul class="category-features">
+                            <li>Water-based filtration system</li>
+                            <li>Great for allergies & air quality</li>
+                            <li>Made in the USA</li>
+                            <li>5-year warranty</li>
+                        </ul>
+                        <a href="rainbow.html" class="btn btn-primary">Shop Rainbow Vacuums</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Reversal Section -->
+    <section class="risk-reversal">
+        <div class="container">
+            <h2 class="section-title">Try It in Your Home — Risk Free</h2>
+            <div class="guarantees">
+                <div class="guarantee">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>60-Day Money-Back Guarantee</h3>
+                    <p>Try it in your home for 60 days. If you're not completely satisfied, return it for a full refund.</p>
+                </div>
+                <div class="guarantee">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>5-Year Motor Warranty</h3>
+                    <p>Our rebuilt vacuums come with a comprehensive 5-year warranty, longer than new units from the manufacturer.</p>
+                </div>
+                <div class="guarantee">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Ships from the USA</h3>
+                    <p>All our vacuums are shipped directly from our facility in Idaho, ensuring fast delivery and support.</p>
+                </div>
+                <div class="guarantee">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Real Human Support</h3>
+                    <p>If you need help, our knowledgeable team is here to assist you with any questions or concerns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Longevity Section -->
+    <section class="longevity">
+        <div class="container">
+            <h2 class="section-title">A One-Time Decision, Not a Cycle of Replacements</h2>
+            <div class="longevity-content">
+                <p>Most disposable vacuums last 2-3 years before they need replacement.</p>
+                <p>A properly rebuilt Kirby or Rainbow can last 20+ years.</p>
+                <p>Choose quality that lasts, not a cycle of replacements.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <h2 class="section-title">Trusted by Thousands of Satisfied Customers</h2>
+            <div class="proof-stats">
+                <div class="stat">
+                    <div class="stat-number">100,000+</div>
+                    <div class="stat-label">Vacuums Rebuilt</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Years in Business</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Customer Reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GreatVacs</h3>
+                    <p>Professionally rebuilt Kirby and Rainbow vacuums at a fraction of the retail price.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="kirby.html">Kirby Vacuums</a></li>
+                        <li><a href="rainbow.html">Rainbow Vacuums</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="warranty.html">Warranty Information</a></li>
+                        <li><a href="shipping.html">Shipping & Returns</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p>GreatVacs<br>
+                    928 Washington St<br>
+                    Montpelier, ID 83254<br>
+                    Phone: (800) 123-4567</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026
+                 GreatVacs. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Image gallery functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImage = document.querySelector('.main-image');
+            
+            if (thumbnails.length > 0 && mainImage) {
+                thumbnails.forEach(thumbnail => {
+                    thumbnail.addEventListener('click', function() {
+                        // Remove active class from all thumbnails
+                        thumbnails.forEach(t => t.classList.remove('active'));
+                        
+                        // Add active class to clicked thumbnail
+                        this.classList.add('active');
+                        
+                        // Change main image
+                        const imageUrl = this.style.backgroundImage;
+                        mainImage.style.backgroundImage = imageUrl;
+                    });
+                });
+                
+                // Set first thumbnail as active
+                if (thumbnails[0]) {
+                    thumbnails[0].classList.add('active');
+                }
+            }
+            
+            // Tab functionality
+            const tabHeaders = document.querySelectorAll('.tab-header');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            if (tabHeaders.length > 0 && tabPanes.length > 0) {
+                tabHeaders.forEach((header, index) => {
+                    header.addEventListener('click', function() {
+                        // Remove active class from all headers and panes
+                        tabHeaders.forEach(h => h.classList.remove('active'));
+                        tabPanes.forEach(p => p.classList.remove('active'));
+                        
+                        // Add active class to clicked header and corresponding pane
+                        this.classList.add('active');
+                        if (tabPanes[index]) {
+                            tabPanes[index].classList.add('active');
+                        }
+                    });
+                });
+                
+                // Set first tab as active
+                if (tabHeaders[0] && tabPanes[0]) {
+                    tabHeaders[0].classList.add('active');
+                    tabPanes[0].classList.add('active');
+                }
+            }
+            
+            // Quantity selector functionality
+            const decreaseBtn = document.querySelector('.quantity-btn:first-child');
+            const increaseBtn = document.querySelector('.quantity-btn:last-child');
+            const quantityInput = document.querySelector('.quantity-input');
+            
+            if (decreaseBtn && increaseBtn && quantityInput) {
+                decreaseBtn.addEventListener('click', function() {
+                    let value = parseInt(quantityInput.value);
+                    if (value > 1) {
+                        quantityInput.value = value - 1;
+                    }
+                });
+                
+                increaseBtn.addEventListener('click', function() {
+                    let value = parseInt(quantityInput.value);
+                    quantityInput.value = value + 1;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
